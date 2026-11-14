@@ -1,4 +1,8 @@
-# Release notes · v0.10.7
+# Release notes · v0.10.8
+
+## Changes since v0.10.7
+
+Reds #52 and Senate #58 apply the tie-breakers printed for each Attack priority. Among #52 Capability targets, a defending Senate Train takes priority. On #58, Population applies to the Town priority. An Attack advancing toward a Town uses the Train preference and then the campaign's random tie procedure. Generate a fresh preview for saved v0.10.7 actions.
 
 ## Changes since v0.10.6
 

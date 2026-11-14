@@ -379,10 +379,13 @@ function attackCandidates(g,f,from) {
     const c=move?group(g,f,from,to,size,moveCaps(g,f,from,to)):
       {from,to,count:size,caps:b.caps[f],russian:f==='r'?b.u:0};
     if(f==='r'&&!d.caps.s.length&&!(town(to)&&cells(d,foe))&&!(pop(to)>0&&cells(d,foe))) return [];
-    if(f==='s'&&!(town(to)&&(!move||cells(d,foe)))&&!(move&&targets.some(id=>distance(to,id)<distance(from,id)))) return [];
+    const townTarget=town(to)&&(!move||cells(d,foe)>0);
+    if(f==='s'&&!townTarget&&!(move&&targets.some(id=>distance(to,id)<distance(from,id)))) return [];
     c.defenders=opp;
-    c.rank=f==='r'?[d.caps.s.length?0:town(to)?1:2,-Number(d.caps.s.includes('train')),-Number(c.caps.includes('train')),-pop(to)]:
-      [town(to)?0:1,-Number(c.caps.includes('train')),-pop(to)];
+    const attackingTrain=-Number(c.caps.includes('train'));
+    if(f==='r'&&d.caps.s.length) c.rank=[0,-Number(d.caps.s.includes('train')),0];
+    else if(townTarget) c.rank=[f==='r'?1:0,attackingTrain,-pop(to)];
+    else c.rank=[f==='r'?2:1,attackingTrain,0];
     return [c];
   });
 }

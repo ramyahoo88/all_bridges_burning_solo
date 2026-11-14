@@ -637,7 +637,7 @@ def march_continuation(browser, uri):
     assert guided["sabotage"] == before["game"]["sabotage"]
     assert not errors and not requests, (errors, requests)
     ctx.close()
-    print("PASS #59 continuation, v0.10.6 preview refresh, reload, Apply, Undo and tabletop mode")
+    print("PASS #59 continuation, v0.10.7 preview refresh, reload, Apply, Undo and tabletop mode")
 
 
 def import_at_capacity(browser, uri):

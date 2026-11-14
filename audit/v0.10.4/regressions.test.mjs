@@ -46,9 +46,13 @@ test('F3a: Senate bot Train Attack includes the Jaeger already at its destinatio
   assert.equal(cells(g.board.hel,'r'),0,'Strength 7 must hit on the seeded 5.');
 });
 test('F3b: Reds bot Train Attack includes a Cannon already at its destination',()=>{
-  const g=trainPosition('r');
-  assert.equal(executeBotCard(g,'r',52,1,[]).n,1);
+  const g=trainPosition('r'), log=[];
+  // §8.6 roll 13 selects Uusimaa, followed by combat roll 1.
+  g.rng=287;
+  assert.equal(executeBotCard(g,'r',52,1,log).n,1);
   validateGame(g);
+  assert(log.some(line=>line.includes('Uusimaa → Helsinki')));
+  assert(log.includes('Attack in Helsinki · rolled 1'));
   assert.equal(cells(g.board.hel,'s'),2,'Strength 1 must hit on the seeded 1.');
 });
 test('F4: full #59 can send two separate groups from an eleven-Cell origin',()=>{

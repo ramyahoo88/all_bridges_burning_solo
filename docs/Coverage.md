@@ -1,4 +1,4 @@
-# Automation coverage · v0.10.7
+# Automation coverage · v0.10.8
 
 | Procedure | Coverage | At the table |
 |---|---|---|
